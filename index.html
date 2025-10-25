@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Scripts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    .script-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .script-card {
+      background-color: #111;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+
+    .script-card:hover {
+      transform: scale(1.02);
+    }
+
+    .script-name {
+      font-size: 1.2rem;
+    }
+
+    .download-btn {
+      background-color: #1a237e;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .download-btn:hover {
+      background-color: #303f9f;
+    }
+
+    .particle {
+      position: absolute;
+      background-color: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(-1000px) translateX(200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Biblioteca de Scripts</h1>
+
+  <div class="script-container">
+    <div class="script-card">
+      <span class="script-name">shard.V4</span>
+      <button class="download-btn" onclick="downloadScript('scripts/shard.V4.lua')">Baixar</button>
+    </div>
+  </div>
+
+  <script>
+    // Partículas
+    const numParticles = 80;
+    for (let i = 0; i < numParticles; i++) {
+      let particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.width = particle.style.height = Math.random() * 4 + 2 + 'px';
+      particle.style.left = Math.random() * window.innerWidth + 'px';
+      particle.style.top = Math.random() * window.innerHeight + 'px';
+      particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+      document.body.appendChild(particle);
+    }
+
+    // Função de download
+    function downloadScript(fileName) {
+      const element = document.createElement('a');
+      element.setAttribute('href', fileName);
+      element.setAttribute('download', fileName);
+      element.style.display = 'none';
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+  </script>
+</body>
+</html>
